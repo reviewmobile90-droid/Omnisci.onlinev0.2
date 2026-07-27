@@ -1,0 +1,108 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global reusable helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(email) {
+      return isSignedIn() && request.auth.token.email.lower() == email.lower();
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email.lower() in [
+        'hrushiru@gmail.com', 
+        'reviemobile90@gmail.com', 
+        'reviewmobile90@gmail.com'
+      ];
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-\\.\\+@]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Entity validation helpers
+    function isValidUser(data) {
+      return data.email is string && data.email.size() <= 128 &&
+             data.name is string && data.name.size() <= 128 &&
+             data.password is string && data.password.size() <= 256 &&
+             data.tokens is number && data.tokens >= 0;
+    }
+
+    function isValidHistory(data) {
+      return data.email is string && data.email.size() <= 128 &&
+             data.chats is string && data.chats.size() <= 2097152 &&
+             data.imgs is string && data.imgs.size() <= 2097152 &&
+             data.infos is string && data.infos.size() <= 2097152 &&
+             data.codes is string && data.codes.size() <= 2097152 &&
+             data.trans is string && data.trans.size() <= 2097152 &&
+             data.vids is string && data.vids.size() <= 2097152 &&
+             data.builds is string && data.builds.size() <= 2097152 &&
+             data.tokens is string && data.tokens.size() <= 128;
+    }
+
+    function isValidEvent(data) {
+      return data.type is string && data.type in ['signup', 'login', 'purchase', 'token_usage'] &&
+             data.email is string && data.email.size() <= 128 &&
+             (!('name' in data) || (data.name is string && data.name.size() <= 128)) &&
+             (!('planName' in data) || (data.planName is string && data.planName.size() <= 128)) &&
+             (!('priceInr' in data) || (data.priceInr is number && data.priceInr >= 0)) &&
+             (!('currency' in data) || (data.currency is string && data.currency.size() <= 10)) &&
+             (!('actualPrice' in data) || (data.actualPrice is string && data.actualPrice.size() <= 64)) &&
+             (!('count' in data) || (data.count is number && data.count >= 0)) &&
+             data.timestamp is string;
+    }
+
+    // Rules for Users collection
+    match /users/{email} {
+      allow get: if isSignedIn() && (isOwner(email) || isAdmin());
+      allow create: if isSignedIn() && isOwner(email) && isValidId(email) && isValidUser(incoming());
+      allow update: if isSignedIn() && (isOwner(email) || isAdmin()) && isValidUser(incoming()) && (
+        isAdmin() || (
+          // Standard users can update non-immutable fields
+          incoming().email == existing().email &&
+          incoming().password == existing().password
+        )
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Rules for Histories collection
+    match /histories/{email} {
+      allow get: if isSignedIn() && (isOwner(email) || isAdmin());
+      allow create: if isSignedIn() && isOwner(email) && isValidId(email) && isValidHistory(incoming());
+      allow update: if isSignedIn() && (isOwner(email) || isAdmin()) && isValidHistory(incoming()) && (
+        isAdmin() || (
+          incoming().email == existing().email
+        )
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Rules for Events collection
+    match /events/{eventId} {
+      allow get: if isAdmin();
+      allow create: if isSignedIn() && isValidId(eventId) && isValidEvent(incoming());
+      allow update, delete: if isAdmin();
+    }
+  }
+}

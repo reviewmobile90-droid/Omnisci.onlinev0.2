@@ -1,0 +1,147 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with encrypted credentials and token balances",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "The unique email address of the user"
+        },
+        "name": {
+          "type": "string",
+          "description": "The display name of the user"
+        },
+        "password": {
+          "type": "string",
+          "description": "Base64 encoded password for authentication"
+        },
+        "tokens": {
+          "type": "number",
+          "description": "The current remaining token balance"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the user account was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the user profile was last updated"
+        }
+      },
+      "required": ["email", "name", "password", "tokens"]
+    },
+    "History": {
+      "title": "History",
+      "description": "Synchronized session histories across all OMNISCI workspaces",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "The email of the owner user"
+        },
+        "chats": {
+          "type": "string",
+          "description": "Serialized JSON array of chat sessions"
+        },
+        "imgs": {
+          "type": "string",
+          "description": "Serialized JSON array of image sessions"
+        },
+        "infos": {
+          "type": "string",
+          "description": "Serialized JSON array of infographic sessions"
+        },
+        "codes": {
+          "type": "string",
+          "description": "Serialized JSON array of code compiler sessions"
+        },
+        "trans": {
+          "type": "string",
+          "description": "Serialized JSON array of translation sessions"
+        },
+        "vids": {
+          "type": "string",
+          "description": "Serialized JSON array of video storyboard sessions"
+        },
+        "builds": {
+          "type": "string",
+          "description": "Serialized JSON array of applet builder sessions"
+        },
+        "tokens": {
+          "type": "string",
+          "description": "The current tokens count stored as string"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the history was last synchronized"
+        }
+      },
+      "required": ["email", "chats", "imgs", "infos", "codes", "trans", "vids", "builds", "tokens"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Telemetry and analytics tracking event logs",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["signup", "login", "purchase", "token_usage"],
+          "description": "The category of the analytics event"
+        },
+        "email": {
+          "type": "string",
+          "description": "The email of the user associated with the event"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the user (optional)"
+        },
+        "planName": {
+          "type": "string",
+          "description": "The billing plan name purchased (optional)"
+        },
+        "priceInr": {
+          "type": "number",
+          "description": "The price of the plan in INR (optional)"
+        },
+        "currency": {
+          "type": "string",
+          "description": "The currency of the transaction (optional)"
+        },
+        "actualPrice": {
+          "type": "string",
+          "description": "The localized display price string (optional)"
+        },
+        "count": {
+          "type": "number",
+          "description": "Quantity or token count (optional)"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the event occurred"
+        }
+      },
+      "required": ["type", "email", "timestamp"]
+    }
+  },
+  "firestore": {
+    "users/{email}": {
+      "schema": "User",
+      "description": "User profiles and credentials keyed by lowercased email"
+    },
+    "histories/{email}": {
+      "schema": "History",
+      "description": "Comprehensive OMNISCI session histories keyed by lowercased email"
+    },
+    "events/{eventId}": {
+      "schema": "Event",
+      "description": "General system telemetry events"
+    }
+  }
+}

@@ -1,0 +1,121 @@
+                  type="button"
+                  onClick={() => setShowHelpdeskPanel(true)}
+                  className="flex-1 py-2 border border-zinc-800 hover:border-lime-400/30 hover:text-lime-400 bg-zinc-950/45 rounded-xl text-zinc-450 transition-all active:scale-95 cursor-pointer text-[10px] flex items-center justify-center gap-1.5 font-extrabold uppercase tracking-wider"
+                  title="Helpdesk & Guides"
+                >
+                  <HelpCircle size={12} className="text-zinc-500 animate-pulse" />
+                  <span>Helpdesk</span>
+                </button>
+
+                {/* DYNAMIC HOVER GUIDE TOGGLE */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const priorVal = isGuideModeActive;
+                    setIsGuideModeActive(!priorVal);
+                    triggerToast(!priorVal ? "📋 Hover Mode Active: Hover any tab for description!" : "Hover Mode Off");
+                  }}
+                  className={`flex-1 py-2 border rounded-xl transition-all active:scale-95 cursor-pointer text-[10px] flex items-center justify-center gap-1.5 font-extrabold uppercase tracking-wider ${
+                    isGuideModeActive 
+                      ? "bg-lime-400 border-lime-400 text-black shadow-[0_0_12px_rgba(163,230,53,0.35)] font-black" 
+                      : "border-zinc-800 bg-zinc-950/45 text-zinc-450 hover:border-lime-400/30 hover:text-lime-400"
+                  }`}
+                  title="Toggle Mouse Hover Guide"
+                >
+                  <span className="font-mono text-[10px] font-black">?</span>
+                  <span>{isGuideModeActive ? "Guide On" : "Guide"}</span>
+                </button>
+              </div>
+
+              {/* SEARCH BOX */}
+              <div className="p-3 border-b border-zinc-900 relative">
+                <input
+                  type="text"
+                  value={sidebarSearch}
+                  onChange={(e) => setSidebarSearch(e.target.value)}
+                  placeholder="Filter logs..."
+                  className="w-full pl-8 pr-3 py-1.5 text-xs text-zinc-300 bg-[#0f1119] border border-zinc-800 rounded-lg outline-none focus:border-lime-400 transition-all"
+                />
+                <Search size={11} className="absolute left-5.5 top-5 text-zinc-500" />
+              </div>
+
+              {/* CHATS SIDEBAR MODULE */}
+              {currentView === "chat" && (
+                <div className="flex-1 overflow-y-auto flex flex-col">
+                  {/* Action buttons */}
+                  <div className="p-3 space-y-2 border-b border-zinc-900">
+                    <button
+                      onClick={handleCreateNewChat}
+                      className="w-full py-2.5 border border-zinc-800 hover:border-zinc-700 bg-[#0f1119] hover:bg-zinc-900/50 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all active:scale-95"
+                    >
+                      <Plus size={12} className="text-lime-400" />
+                      <span>New Discussion</span>
+                    </button>
+                    <button
+                      onClick={() => setExpandedOptions(!expandedOptions)}
+                      className="w-full py-1 text-[10px] text-zinc-500 font-semibold uppercase hover:text-zinc-300 flex items-center justify-center gap-1 transition-all"
+                    >
+                      <span>{expandedOptions ? "Hide" : "Show"} Advanced Options</span>
+                      <ChevronDown size={10} className={`transform transition-transform ${expandedOptions ? "rotate-180" : ""}`} />
+                    </button>
+
+                    {expandedOptions && (
+                      <div className="space-y-1.5 p-2 bg-black/20 rounded-xl border border-zinc-900">
+                        <button
+                          onClick={handleBranchChat}
+                          className="w-full py-1.5 text-left pl-3 text-[11px] font-semibold tracking-wider text-zinc-400 hover:text-zinc-200 flex items-center gap-2 hover:bg-zinc-900/30 rounded"
+                        >
+                          <span>⑂</span> Use Branching
+                        </button>
+                        <button
+                          onClick={() => {
+                            setIsIncognito(!isIncognito);
+                            triggerToast(isIncognito ? "Incognito disabled" : "🕶 Chats incognito mode active");
+                          }}
+                          className={`w-full py-1.5 text-left pl-3 text-[11px] font-semibold tracking-wider flex items-center gap-2 hover:bg-zinc-900/30 rounded transition-all ${
+                            isIncognito ? "text-lime-400" : "text-zinc-400"
+                          }`}
+                        >
+                          <span>🕶</span> Incognito Log {isIncognito ? "ON" : "OFF"}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* History List */}
+                  <div className="flex-1 p-2 space-y-1">
+                    <div className="text-[10px] font-mono tracking-widest text-zinc-500 px-2 py-1 uppercase">Historic Chats</div>
+                    {getFilteredChats().length === 0 ? (
+                      <div className="text-[11px] text-zinc-600 italic px-3 py-2 text-center">Empty log card</div>
+                    ) : (
+                      getFilteredChats().map((s) => (
+                        <div
+                          key={s.id}
+                          onClick={() => loadChatSess(s)}
+                          className={`group w-full text-left p-2.5 rounded-lg border cursor-pointer flex items-center justify-between transition-all ${
+                            currentChatId === s.id
+                              ? "bg-[#0f1119] border-lime-400/40 text-lime-400"
+                              : "border-transparent text-zinc-400 hover:bg-zinc-900/40 hover:text-zinc-200"
+                          }`}
+                        >
+                          <div className="flex-1 min-w-0 pr-2">
+                            <p className="text-xs font-semibold truncate leading-tight">{s.title}</p>
+                            <span className="text-[9px] text-zinc-600 font-mono mt-1 block">
+                              {new Date(s.time).toLocaleDateString()}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1 opacity-10 md:opacity-0 group-hover:opacity-100 transition-all">
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setChatInput(s.title);
+                                setCurrentView("chat");
+                                triggerToast("Prompt loaded into Chat input!");
+                              }}
+                              className="text-zinc-500 hover:text-lime-400 p-1 hover:bg-zinc-800 rounded transition-all"
+                              title="Edit Prompt"
+                            >
+                              <History size={10} />
+                            </button>
+                            <button
+                              onClick={(e) => {

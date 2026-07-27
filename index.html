@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>OMNISCI - Advanced AI Intelligence</title>
+    <meta name="description" content="OMNISCI is a highly capable AI, featuring vast knowledge, 24/7 chatbot support, and powerful creative tools." />
+    <meta name="google-site-verification" content="Ij_d0eLh-Ve1R8gMIc7odIKxPJfGIvq6NgLTlDy46hw" />
+    <link rel="canonical" href="https://omnisci.online/" />
+    
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="OMNISCI - Advanced AI Intelligence" />
+    <meta property="og:description" content="OMNISCI is a highly capable AI, featuring vast knowledge, 24/7 chatbot support, and powerful creative tools." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?q=80&w=1200&auto=format&fit=crop" />
+
+    <!-- Twitter / TikTok (Link sharing) -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="OMNISCI - Advanced AI Intelligence" />
+    <meta property="twitter:description" content="OMNISCI is a highly capable AI, featuring vast knowledge, 24/7 chatbot support, and powerful creative tools." />
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?q=80&w=1200&auto=format&fit=crop" />
+
+    <script>
+      var inputStdNum = "";
+      if (typeof window !== "undefined") {
+        window.inputStdNum = "";
+      }
+
+      // Global error listener to prevent and capture blank screens
+      window.addEventListener('error', function(e) {
+        console.error('Captured uncaught error:', e.error);
+        showRecoveryIfNeeded(500);
+      });
+      window.addEventListener('unhandledrejection', function(e) {
+        try {
+          if (e && typeof e.preventDefault === 'function') {
+            e.preventDefault();
+          }
+        } catch (err) {}
+        console.warn('Captured unhandled rejection (handled):', e ? e.reason : 'unknown');
+      });
+
+      function showRecoveryIfNeeded(delay) {
+        var waitTime = typeof delay === 'number' ? delay : 8000;
+        setTimeout(function() {
+          var root = document.getElementById('root');
+          if (root && root.innerHTML.trim() === "") {
+            // Screen is blank! Show recovery panel
+            var recovery = document.getElementById('recovery-panel');
+            if (!recovery) {
+              var div = document.createElement('div');
+              div.id = 'recovery-panel';
+              div.style.position = 'fixed';
+              div.style.inset = '0';
+              div.style.zIndex = '99999';
+              div.style.backgroundColor = '#06070a';
+              div.style.color = '#f1f3f9';
+              div.style.fontFamily = 'system-ui, sans-serif';
+              div.style.display = 'flex';
+              div.style.flexDirection = 'column';
+              div.style.alignItems = 'center';
+              div.style.justifyContent = 'center';
+              div.style.padding = '24px';
+              div.style.textAlign = 'center';
+              
+              div.innerHTML = [
+                '<div style="background:#0d0e15; border:1px solid rgba(255,255,255,0.08); border-radius:24px; padding:40px; max-width:440px; width:100%; box-shadow:0 20px 50px rgba(0,0,0,0.8);">',
+                  '<div style="width:50px; height:50px; background:rgba(99,102,241,0.1); border:1px solid rgba(99,102,241,0.2); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; font-size:20px; color:#818cf8;">✦</div>',
+                  '<h2 style="font-size:16px; font-weight:800; margin-bottom:10px; tracking-tight:-0.5px;">OMNISCI Recovery Engine</h2>',
+                  '<p style="font-size:12px; color:#a1a1aa; line-height:1.6; margin-bottom:24px;">An exception occurred or browser restrictions prevented loading. Click below to clear all local sessions and force reload the interface safely.</p>',
+                  '<button onclick="clearAndReload()" style="width:100%; padding:12px; background:#4f46e5; border:none; border-radius:12px; color:#fff; font-weight:800; font-size:11px; text-transform:uppercase; letter-spacing:1px; cursor:pointer; box-shadow:0 0 15px rgba(79,70,229,0.3); transition:all 0.2s;">Clear Cache & Reload</button>',
+                '</div>'
+              ].join('');
+              document.body.appendChild(div);
+            }
+          }
+        }, waitTime);
+      }
+
+      function clearAndReload() {
+        try {
+          localStorage.clear();
+          sessionStorage.clear();
+          // Clear cookies
+          document.cookie.split(";").forEach(function(c) { 
+            document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/"); 
+          });
+        } catch (e) {}
+        window.location.replace(window.location.pathname + '?age_verified=true');
+      }
+
+      // Check after load if root is empty, but give it 12 seconds of buffer to build and mount
+      window.addEventListener('load', function() {
+        showRecoveryIfNeeded(12000);
+      });
+    </script>
+  </head>
+  <body style="touch-action: auto; background-color: #060709; color: #fff;">
+    <div id="root"></div>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

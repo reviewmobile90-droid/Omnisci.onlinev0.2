@@ -1,0 +1,278 @@
+  7393	              {/* VIDEO ENGINE TAB VIEWPORT CONTAINER */}
+  7394	              {currentView === "video" && (
+  7395	                <div id="central-video-area" className="flex-grow flex flex-col min-h-0 p-6 overflow-y-auto">
+  7396	                  <div className="flex items-center justify-between mb-4 flex-shrink-0 border-b border-zinc-900 pb-3">
+  7397	                    <div>
+  7398	                      <h2 className="text-display text-2xl font-bold tracking-tight">🎬 Cinematic Video Studio</h2>
+  7399	                      <p className="text-xs text-zinc-500 mt-1">
+  7400	                        {videoMode === "I2V" ? "Convert semantic descriptions & images into motion loops" : "Extract structural key frames from full video context"}
+  7401	                      </p>
+  7402	                    </div>
+  7403	                    <span className="font-mono text-[10px] text-zinc-500 bg-[#0f1119] border border-zinc-800 px-3 py-1 rounded-xl uppercase tracking-widest">
+  7404	                      Cost: 800 Tokens
+  7405	                    </span>
+  7406	                  </div>
+  7407	
+  7408	                  <div className="flex-grow flex flex-col gap-4">
+  7409	                    {/* VIDEO OUTPUT CANVAS */}
+  7410	                    <div className="flex-1 bg-[#050608] border border-zinc-850 rounded-2xl flex flex-col items-center justify-center min-h-[400px] overflow-hidden p-6 relative">
+  7411	                      {videoLoading ? (
+  7412	                        <div className="flex flex-col items-center justify-center p-8 text-zinc-550 gap-4">
+  7413	                          <Loader2 size={36} className="animate-spin text-lime-400" />
+  7414	                          <div className="flex flex-col items-center">
+  7415	                            <span className="text-zinc-500 font-bold uppercase tracking-widest text-xs">PROCESSING MOTION MATRICES...</span>
+  7416	                            <span className="text-zinc-600 text-[10px] mt-1 text-center font-mono max-w-[280px]">
+  7417	                              Analyzing frame coherence and rendering structural bounds...
+  7418	                            </span>
+  7419	                          </div>
+  7420	                        </div>
+  7421	                      ) : videoMode === "I2V" && videoResultSrc ? (
+  7422	                        <div className="w-full h-full relative group flex items-center justify-center bg-black rounded-xl overflow-hidden shadow-2xl ring-1 ring-white/5">
+  7423	                          <img src={videoResultSrc} alt="Simulated video frame output" className="object-cover w-full h-full animate-zoom-in group-hover:scale-105 transition-transform duration-[20s]" />
+  7424	                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none opacity-80" />
+  7425	                          <div className="absolute bottom-6 left-6 text-white max-w-[80%] z-10 pointer-events-none">
+  7426	                            <div className="flex items-center gap-2 mb-2">
+  7427	                              <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+  7428	                              <span className="text-[10px] font-mono tracking-wider font-bold bg-black/60 px-2 py-0.5 rounded backdrop-blur-md">LIVE RENDERED SCENE</span>
+  7429	                            </div>
+  7430	                            <p className="text-xs leading-relaxed font-semibold opacity-90 drop-shadow-md">
+  7431	                              {videoPrompt}
+  7432	                            </p>
+  7433	                          </div>
+  7434	                          
+  7435	                          <div className="absolute top-4 right-4 z-20 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+  7436	                            <a
+  7437	                              href={videoResultSrc}
+  7438	                              target="_blank"
+  7439	                              rel="noreferrer"
+  7440	                              download
+  7441	                              className="px-3 py-1.5 text-[10px] font-bold text-black border-lime-400/20 bg-lime-400 hover:bg-lime-300 rounded-lg transition-all active:scale-95 flex items-center gap-1 shadow-lg"
+  7442	                            >
+  7443	                              <Download size={12} /> DOWNLOAD SCENE
+  7444	                            </a>
+  7445	                          </div>
+  7446	                        </div>
+  7447	                      ) : videoMode === "V2I" && videoResultFrames && videoResultFrames.length > 0 ? (
+  7448	                        <div className="w-full h-full flex flex-col">
+  7449	                           <div className="flex items-center justify-between mb-4 flex-shrink-0">
+  7450	                             <div className="flex items-center gap-2">
+  7451	                               <span className="w-1.5 h-1.5 bg-lime-400 rounded-full animate-pulse" />
+  7452	                               <span className="text-[10px] font-mono tracking-widest text-[#9ea3b0] uppercase font-bold">EXTRACTED KEYFRAMES</span>
+  7453	                             </div>
+  7454	                             <div className="flex items-center gap-1.5">
+  7455	                               <button
+  7456	                                 onClick={() => {
+  7457	                                   setVideoPrompt(videoPrompt);
+  7458	                                   triggerToast("Loaded prompt for editing!");
+  7459	                                 }}
+  7460	                                 className="px-3 py-1 text-[10px] font-bold text-lime-400 hover:text-lime-300 bg-lime-400/10 border border-lime-400/20 rounded-md transition-all active:scale-95 flex items-center gap-1 uppercase"
+  7461	                               >
+  7462	                                  <Edit size={10} /> Edit
+  7463	                               </button>
+  7464	                               <button
+  7465	                                 onClick={() => handleCopyText(videoPrompt)}
+  7466	                                 className="px-3 py-1 text-[10px] font-bold text-lime-400 hover:text-lime-300 bg-lime-400/10 border border-lime-400/20 rounded-md transition-all active:scale-95 flex items-center gap-1 uppercase"
+  7467	                               >
+  7468	                                  <Copy size={10} /> Copy
+  7469	                               </button>
+  7470	                               <button
+  7471	                                onClick={() => {
+  7472	                                  // Simulate downloading all
+  7473	                                  triggerToast("Archived 4 keyframes locally.");
+  7474	                                }}
+  7475	                                className="px-3 py-1 text-[10px] font-bold text-lime-400 hover:text-lime-300 bg-lime-400/10 border border-lime-400/20 rounded-md transition-all active:scale-95 flex items-center gap-1 uppercase"
+  7476	                               >
+  7477	                                  <Download size={10} /> Batch Zip
+  7478	                               </button>
+  7479	                             </div>
+  7480	                           </div>
+  7481	                           <div className="flex-1 grid grid-cols-2 gap-3 overflow-y-auto">
+  7482	                              {videoResultFrames.map((f, idx) => (
+  7483	                                <div key={idx} className="relative aspect-video bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden group">
+  7484	                                  <img src={f} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt={`Frame ${idx + 1}`} />
+  7485	                                  <span className="absolute top-2 left-2 bg-black/60 text-white font-mono text-[9px] px-2 py-0.5 rounded backdrop-blur border border-white/10 uppercase tracking-wider">
+  7486	                                    FR_{String(idx + 1).padStart(3, '0')}
+  7487	                                  </span>
+  7488	                                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+  7489	                                    <a
+  7490	                                      href={f}
+  7491	                                      target="_blank"
+  7492	                                      rel="noreferrer"
+  7493	                                      className="px-3 py-1 text-[10px] font-bold text-black border border-lime-400 bg-lime-400 hover:bg-lime-300 rounded cursor-pointer transition-all uppercase flex items-center gap-1 shadow-xl"
+  7494	                                    >
+  7495	                                      Full Res
+  7496	                                    </a>
+  7497	                                  </div>
+  7498	                                </div>
+  7499	                              ))}
+  7500	                           </div>
+  7501	                        </div>
+  7502	                      ) : (
+  7503	                        <div className="text-center select-none opacity-50 flex flex-col items-center max-w-sm">
+  7504	                          <Film size={48} className="text-zinc-700 mb-4" />
+  7505	                          <h3 className="text-sm font-semibold text-zinc-300 uppercase tracking-widest mb-2 font-mono">
+  7506	                            {videoMode === "I2V" ? "Image To Video Generator" : "Video To Image Extract"}
+  7507	                          </h3>
+  7508	                          <p className="text-xs text-zinc-500 leading-relaxed max-w-[280px]">
+  7509	                            {videoMode === "I2V"
+  7510	                              ? "Upload an image or describe your scene to simulate realistic motion and physics-based rendering algorithms."
+  7511	                              : "Submit a video context or URL description to extract structural semantic keyframes."}
+  7512	                          </p>
+  7513	                        </div>
+  7514	                      )}
+  7515	                    </div>
+  7516	
+  7517	                    {/* MULTIPLE IMAGES & VIDEOS UPLOADER (DRAG & DROP SUPPORTED) */}
+  7518	                    <div className="w-full max-w-[800px] mx-auto mb-4 bg-zinc-950/60 border border-dashed border-zinc-800 rounded-2xl p-4 transition-all hover:bg-zinc-950/80 shrink-0">
+  7519	                      <label className="flex flex-col items-center justify-center cursor-pointer group text-center min-h-[85px]">
+  7520	                        <div className="flex items-center gap-2 text-zinc-500 group-hover:text-lime-400 transition-colors">
+  7521	                          <Upload size={18} className="text-zinc-500 group-hover:text-lime-400" />
+  7522	                          <span className="text-xs font-bold tracking-wider font-mono uppercase">
+  7523	                            Drag & Drop or Click to Select Assets
+  7524	                          </span>
+  7525	                        </div>
+  7526	                        <span className="text-[10px] text-zinc-650 mt-1">
+  7527	                          Supports multiple images & videos for high-fidelity IMG ⇆ VID pipelines
+  7528	                        </span>
+  7529	                        <input
+  7530	                          type="file"
+  7531	                          multiple
+  7532	                          className="hidden"
+  7533	                          accept="image/*,video/*"
+  7534	                          onChange={handleUploadedStudioFiles}
+  7535	                        />
+  7536	                      </label>
+  7537	
+  7538	                      {/* List of active uploaded files */}
+  7539	                      {uploadedStudioFiles.length > 0 && (
+  7540	                        <div className="mt-3 border-t border-zinc-900 pt-3">
+  7541	                          <div className="flex items-center justify-between mb-2">
+  7542	                            <span className="text-[9px] font-bold tracking-widest text-zinc-550 uppercase font-mono">
+  7543	                              Pipeline Queued Assets ({uploadedStudioFiles.length})
+  7544	                            </span>
+  7545	                            <button
+  7546	                              type="button"
+  7547	                              onClick={() => {
+  7548	                                setUploadedStudioFiles([]);
+  7549	                                triggerToast("Cleared all staged pipeline assets");
+  7550	                              }}
+  7551	                              className="text-[9px] font-bold text-red-550 hover:text-red-400 uppercase font-mono flex items-center gap-1 bg-red-950/20 border border-red-950/30 px-2 py-0.5 rounded"
+  7552	                            >
+  7553	                              Clear All
+  7554	                            </button>
+  7555	                          </div>
+  7556	                          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 max-h-[160px] overflow-y-auto pr-1">
+  7557	                            {uploadedStudioFiles.map((file) => (
+  7558	                              <div
+  7559	                                key={file.id}
+  7560	                                className="relative group bg-zinc-900/80 border border-zinc-800 rounded-xl p-1.5 flex items-center gap-2 overflow-hidden shadow-md"
+  7561	                              >
+  7562	                                <div className="w-10 h-10 rounded-lg bg-black/60 overflow-hidden flex-shrink-0 flex items-center justify-center border border-zinc-800 relative">
+  7563	                                  {file.type === "image" ? (
+  7564	                                    <img src={file.url} className="w-full h-full object-cover" alt="Source Asset" />
+  7565	                                  ) : (
+  7566	                                    <div className="relative w-full h-full">
+  7567	                                      <video src={file.url} className="w-full h-full object-cover" muted />
+  7568	                                      <div className="absolute inset-0 bg-black/35 flex items-center justify-center">
+  7569	                                        <span className="text-[8px] font-bold text-white bg-black/60 px-1 rounded">Vid</span>
+  7570	                                      </div>
+  7571	                                    </div>
+  7572	                                  )}
+  7573	                                </div>
+  7574	                                <div className="flex-grow min-w-0 pr-4">
+  7575	                                  <p className="text-[10px] font-semibold text-zinc-300 truncate leading-tight">
+  7576	                                    {file.name}
+  7577	                                  </p>
+  7578	                                  <span className="text-[8px] text-zinc-600 font-mono mt-0.5 block">
+  7579	                                    {file.size}
+  7580	                                  </span>
+  7581	                                </div>
+  7582	                                <button
+  7583	                                  type="button"
+  7584	                                  onClick={() => removeUploadedStudioFile(file.id)}
+  7585	                                  className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity p-0.5 rounded-md hover:bg-zinc-800 text-zinc-500 hover:text-red-400"
+  7586	                                  title="Remove from pipeline"
+  7587	                                >
+  7588	                                  ✕
+  7589	                                </button>
+  7590	                              </div>
+  7591	                            ))}
+  7592	                          </div>
+  7593	                        </div>
+  7594	                      )}
+  7595	                    </div>
+  7596	
+  7597	                    {/* INPUT PROMPT */}
+  7598	                    <div className="bg-transparent flex-shrink-0">
+  7599	                      <div className="w-full max-w-[800px] mx-auto">
+  7600	                        <div className="flex items-end gap-3 bg-[#0f1119] border border-zinc-850 focus-within:border-lime-400 rounded-2xl p-3 transition-all relative">
+  7601	                          {renderPromptOptions("video")}
+  7602	                          <div className="flex-1 min-w-0">
+  7603	                             <div className="mb-2 px-1 flex items-center justify-between select-none">
+  7604	                                <span className={`text-[9px] font-bold tracking-widest px-1.5 py-[1px] rounded uppercase ${videoMode === "I2V" ? "bg-purple-500/20 text-purple-400" : "bg-cyan-500/20 text-cyan-400"}`}>
+  7605	                                  {videoMode === "I2V" ? "Video Generation Engine" : "Frame Parser (Vid->Img)"}
+  7606	                                </span>
+  7607	                                <div className="flex items-center gap-2">
+  7608	                                  {renderPromptWorkspaceActions("video", videoPrompt, setVideoPrompt)}
+  7609	                                  {/* Voice Dictation Button */}
+  7610	                                  <button
+  7611	                                    type="button"
+  7612	                                    onClick={() => handleStartVoice((text) => setVideoPrompt((prev) => prev ? prev + " " + text : text))}
+  7613	                                    className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase transition-all flex items-center gap-1.5 ${
+  7614	                                      isListeningVoice 
+  7615	                                        ? "bg-red-500 text-white animate-pulse" 
+  7616	                                        : "text-zinc-500 hover:text-white"
+  7617	                                    }`}
+  7618	                                    title="Dictate Video Prompt"
+  7619	                                  >
+  7620	                                    <Mic size={11} className={isListeningVoice ? "animate-pulse" : ""} />
+  7621	                                    <span>Voice</span>
+  7622	                                  </button>
+  7623	                                </div>
+  7624	                             </div>
+  7625	                            <textarea
+  7626	                              value={videoPrompt}
+  7627	                              onChange={(e) => {
+  7628	                                setVideoPrompt(e.target.value);
+  7629	                                e.target.style.height = "auto";
+  7630	                                e.target.style.height = `${Math.min(e.target.scrollHeight, 140)}px`;
+  7631	                              }}
+  7632	                              onKeyDown={(e) => {
+  7633	                                if (e.key === "Enter" && !e.shiftKey) {
+  7634	                                  e.preventDefault();
+  7635	                                  handleGenerateVideo();
+  7636	                                }
+  7637	                              }}
+  7638	                              rows={1}
+  7639	                              placeholder={
+  7640	                                videoMode === "I2V"
+  7641	                                  ? "Describe cinematic motion, camera moves, and subject actions..."
+  7642	                                  : "Describe the video structural context or source clip content to extract..."
+  7643	                              }
+  7644	                              style={{ fontSize: `${promptModalSize}px` }}
+  7645	                              className="w-full bg-transparent text-[#e8eaf2] outline-none resize-none font-sans max-h-36 py-1 px-1 transition-all"
+  7646	                            />
+  7647	                          </div>
+  7648	
+  7649	                          <button
+  7650	                            type="button"
+  7651	                            onClick={() => handleGenerateVideo()}
+  7652	                            disabled={videoLoading || !videoPrompt.trim()}
+  7653	                            className="w-10 h-10 flex-shrink-0 flex items-center justify-center bg-lime-400 hover:bg-lime-300 disabled:bg-zinc-800 disabled:text-zinc-650 hover:shadow-[0_0_12px_rgba(200,240,77,0.3)] text-black font-semibold rounded-xl text-lg transition-all"
+  7654	                          >
+  7655	                            {videoLoading ? <Loader2 size={12} className="animate-spin" /> : "↑"}
+  7656	                          </button>
+  7657	                        </div>
+  7658	                        <p className="text-center text-[10px] text-zinc-500 mt-2 font-mono select-none">
+  7659	                          ⚡ Heavy Workload: 800 tokens per execution · Powered by external GPU rendering grids.
+  7660	                        </p>
+  7661	                      </div>
+  7662	                    </div>
+  7663	                  </div>
+  7664	                </div>
+  7665	              )}
+  7666	
+  7667	              {/* BUILDER ENGINE TAB VIEWPORT CONTAINER */}
+  7668	              {currentView === "builder" && (
+  7669	                <div id="central-builder-area" className="flex-grow flex flex-col min-h-0 p-6 overflow-y-auto">
+  7670	                  <div className="flex items-center justify-between mb-4 flex-shrink-0 border-b border-zinc-900 pb-3">

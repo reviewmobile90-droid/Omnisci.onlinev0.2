@@ -1,0 +1,180 @@
+                onClick={() => setShowMobileSidebar(false)} 
+              />
+            )}
+            <aside className={`w-64 border-l border-zinc-900 bg-zinc-950/90 backdrop-blur-xl flex-shrink-0 flex-col z-50 transition-all absolute right-0 md:relative h-full ${showMobileSidebar ? "flex" : "hidden"} md:flex`}>
+              {/* TAB CONTROLS */}
+              <div className="grid grid-cols-4 p-1.5 gap-1 border-b border-zinc-900 bg-black/25">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCurrentView("chat");
+                    setSidebarSearch(""); setShowMobileSidebar(false);
+                  }}
+                  onMouseEnter={() => {
+                    if (isGuideModeActive) {
+                      triggerToast("💬 Chat: Ask questions, execute full brain tasks, or run deep studies.");
+                    }
+                  }}
+                  className={`py-1.5 text-[9px] font-bold uppercase rounded flex flex-col items-center gap-0.5 transition-all ${
+                    isGuideModeActive ? "cursor-help bg-lime-400/5 border border-lime-400/20" : ""
+                  } ${
+                    currentView === "chat" ? "bg-lime-400 text-black border-lime-400" : "text-zinc-400 hover:text-white border-transparent"
+                  }`}
+                  title="Chat with OMNISCI (Ctrl+K)"
+                >
+                  <MessageSquare size={11} />
+                  <span>{t("chat_short")}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCurrentView("code");
+                    setSidebarSearch(""); setShowMobileSidebar(false);
+                  }}
+                  onMouseEnter={() => {
+                    if (isGuideModeActive) {
+                      triggerToast("💻 Code: Translate natural language into optimized scripts and run compiles.");
+                    }
+                  }}
+                  className={`py-1.5 text-[9px] font-bold uppercase rounded flex flex-col items-center gap-0.5 transition-all ${
+                    isGuideModeActive ? "cursor-help bg-lime-400/5 border border-lime-400/20" : ""
+                  } ${
+                    currentView === "code" ? "bg-lime-400 text-black border-lime-400" : "text-zinc-400 hover:text-white border-transparent"
+                  }`}
+                  title="Compiler Code Engine (Ctrl+E)"
+                >
+                  <Code size={11} />
+                  <span>{t("code_short")}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCurrentView("img");
+                    setSidebarSearch(""); setShowMobileSidebar(false);
+                  }}
+                  onMouseEnter={() => {
+                    if (isGuideModeActive) {
+                      triggerToast("🖼️ Image: Synthesize fully detailed high-definition photographs and digital art.");
+                    }
+                  }}
+                  className={`py-1.5 text-[9px] font-bold uppercase rounded flex flex-col items-center gap-0.5 transition-all ${
+                    isGuideModeActive ? "cursor-help bg-lime-400/5 border border-lime-400/20" : ""
+                  } ${
+                    currentView === "img" ? "bg-lime-400 text-black border-lime-400" : "text-zinc-400 hover:text-white border-transparent"
+                  }`}
+                  title="Generate Visuals (Ctrl+I)"
+                >
+                  <ImageIcon size={11} />
+                  <span>{t("img_short")}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCurrentView("info");
+                    setSidebarSearch(""); setShowMobileSidebar(false);
+                  }}
+                  onMouseEnter={() => {
+                    if (isGuideModeActive) {
+                      triggerToast("📊 Info: Design beautiful metric visualizers, statistical infographics, and dashboards.");
+                    }
+                  }}
+                  className={`py-1.5 text-[9px] font-bold uppercase rounded flex flex-col items-center gap-0.5 transition-all ${
+                    isGuideModeActive ? "cursor-help bg-lime-400/5 border border-lime-400/20" : ""
+                  } ${
+                    currentView === "info" ? "bg-lime-400 text-black border-lime-400" : "text-zinc-400 hover:text-white border-transparent"
+                  }`}
+                  title="Make Infographics (Ctrl+D)"
+                >
+                  <BarChart2 size={11} />
+                  <span>{t("info_short")}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCurrentView("trans");
+                    setSidebarSearch(""); setShowMobileSidebar(false);
+                  }}
+                  onMouseEnter={() => {
+                    if (isGuideModeActive) {
+                      triggerToast("🌐 Trans: Translate text between 194 languages preserving expressions.");
+                    }
+                  }}
+                  className={`py-1.5 text-[9px] font-bold uppercase rounded flex flex-col items-center gap-0.5 transition-all ${
+                    isGuideModeActive ? "cursor-help bg-lime-400/5 border border-lime-400/20" : ""
+                  } ${
+                    currentView === "trans" ? "bg-lime-400 text-black border-lime-400" : "text-zinc-400 hover:text-white border-transparent"
+                  }`}
+                  title="AI Translations (Ctrl+T)"
+                >
+                  <Globe size={11} />
+                  <span>{t("trans_short")}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCurrentView("video");
+                    setSidebarSearch(""); setShowMobileSidebar(false);
+                  }}
+                  onMouseEnter={() => {
+                    if (isGuideModeActive) {
+                      triggerToast("🎬 Video: Extrapolate motion frames and build videos from static prompts.");
+                    }
+                  }}
+                  className={`py-1.5 text-[9px] font-bold uppercase rounded flex flex-col items-center gap-0.5 transition-all ${
+                    isGuideModeActive ? "cursor-help bg-lime-400/5 border border-lime-400/20" : ""
+                  } ${
+                    currentView === "video" ? "bg-lime-400 text-black border-lime-400" : "text-zinc-400 hover:text-white border-transparent"
+                  }`}
+                  title="AI Video Studio (Ctrl+M)"
+                >
+                  <Film size={11} />
+                  <span>{t("video_short")}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCurrentView("builder");
+                    setSidebarSearch(""); setShowMobileSidebar(false);
+                  }}
+                  onMouseEnter={() => {
+                    if (isGuideModeActive) {
+                      triggerToast("🔧 Build: Design interactive custom applet prototypes and UI calculators easily.");
+                    }
+                  }}
+                  className={`py-1.5 text-[9px] font-bold uppercase rounded flex flex-col items-center gap-0.5 transition-all ${
+                    isGuideModeActive ? "cursor-help bg-lime-400/5 border border-lime-400/20" : ""
+                  } ${
+                    currentView === "builder" ? "bg-lime-400 text-black border-lime-400" : "text-zinc-400 hover:text-white border-transparent"
+                  }`}
+                  title="App & Tool Builder (Ctrl+B)"
+                >
+                  <Wrench size={11} />
+                  <span>{t("builder_short")}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCurrentView("shopping");
+                    setSidebarSearch(""); setShowMobileSidebar(false);
+                  }}
+                  onMouseEnter={() => {
+                    if (isGuideModeActive) {
+                      triggerToast("🛒 Shop: Access all marketplaces, order food, book flights, movies & express transit.");
+                    }
+                  }}
+                  className={`py-1.5 text-[9px] font-bold uppercase rounded flex flex-col items-center gap-0.5 transition-all ${
+                    isGuideModeActive ? "cursor-help bg-lime-400/5 border border-lime-400/20" : ""
+                  } ${
+                    currentView === "shopping" ? "bg-lime-400 text-black border-lime-400" : "text-zinc-400 hover:text-white border-transparent"
+                  }`}
+                  title="OmniBuy Aggregation & Booking Hub (Ctrl+S)"
+                >
+                  <ShoppingBag size={11} />
+                  <span>{t("shop_short")}</span>
+                </button>
+              </div>
+
+              {/* DYNAMIC HELPDESK & GUIDE BUTTON DECK */}
+              <div className="px-3.5 py-2.5 border-b border-zinc-900 bg-black/15 flex gap-2 flex-shrink-0">
+                {/* GLOBAL INTERACTIVE HELPDESK */}
+                <button

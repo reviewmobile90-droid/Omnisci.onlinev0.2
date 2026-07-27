@@ -1,0 +1,111 @@
+  5860	                          </div>
+  5861	                        </div>
+  5862	                      ))
+  5863	                    )}
+  5864	                  </div>
+  5865	                </div>
+  5866	              )}
+  5867	
+  5868	              {/* VIDEO ENGINE SIDEBAR */}
+  5869	              {currentView === "video" && (
+  5870	                <div className="flex-grow flex flex-col overflow-y-auto">
+  5871	                  <div className="p-3 border-b border-zinc-900 bg-[#0c0d12]">
+  5872	                    <p className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 mb-2 font-bold">Studio Mode</p>
+  5873	                    <div className="flex bg-black border border-zinc-800 rounded-lg overflow-hidden shrink-0">
+  5874	                      <button
+  5875	                        onClick={() => setVideoMode("I2V")}
+  5876	                        className={`flex-1 py-1.5 text-[10px] uppercase font-bold tracking-wider transition-all ${
+  5877	                          videoMode === "I2V" ? "bg-lime-400 text-black" : "text-zinc-500 hover:text-zinc-300"
+  5878	                        }`}
+  5879	                      >
+  5880	                        IMG &rarr; VID
+  5881	                      </button>
+  5882	                      <button
+  5883	                        onClick={() => setVideoMode("V2I")}
+  5884	                        className={`flex-1 py-1.5 text-[10px] uppercase font-bold tracking-wider transition-all border-l border-zinc-800 ${
+  5885	                          videoMode === "V2I" ? "bg-lime-400 text-black" : "text-zinc-500 hover:text-zinc-300"
+  5886	                        }`}
+  5887	                      >
+  5888	                        VID &rarr; IMG
+  5889	                      </button>
+  5890	                    </div>
+  5891	                  </div>
+  5892	
+  5893	                  <div className="flex-1 p-2 space-y-1 overflow-y-auto">
+  5894	                    <div className="text-[10px] font-mono tracking-widest text-zinc-500 px-2 py-1 uppercase font-semibold">Video Generations</div>
+  5895	                    {videoSessions.length === 0 ? (
+  5896	                      <div className="text-[11px] text-zinc-600 italic px-3 py-2 text-center">No video tasks yet</div>
+  5897	                    ) : (
+  5898	                      videoSessions.map((s) => (
+  5899	                        <div
+  5900	                          key={s.id}
+  5901	                          onClick={() => {
+  5902	                            setVideoMode(s.mode);
+  5903	                            setVideoPrompt(s.prompt);
+  5904	                            setVideoResultSrc(s.src || null);
+  5905	                            setVideoResultFrames(s.frames || null);
+  5906	                            setCurrentView("video");
+  5907	                          }}
+  5908	                          className="group w-full p-2.5 rounded-lg border border-transparent hover:bg-zinc-900/40 cursor-pointer flex items-center justify-between transition-all"
+  5909	                        >
+  5910	                          <div className="flex-1 min-w-0 pr-2">
+  5911	                            <p className="text-xs font-semibold truncate leading-tight text-zinc-300">
+  5912	                              🎬 {s.title}
+  5913	                            </p>
+  5914	                            <div className="flex items-center gap-1.5 mt-1">
+  5915	                              <span className="text-[8px] font-mono font-bold text-teal-400 bg-teal-400/10 px-1 py-[1px] rounded uppercase">
+  5916	                                {s.mode}
+  5917	                              </span>
+  5918	                              <span className="text-[9px] text-zinc-600 font-mono">
+  5919	                                {new Date(s.time).toLocaleDateString()}
+  5920	                              </span>
+  5921	                            </div>
+  5922	                          </div>
+  5923	                          <div className="flex items-center gap-0.5 opacity-10 md:opacity-0 group-hover:opacity-100 transition-all flex-shrink-0">
+  5924	                            <button
+  5925	                              onClick={(e) => {
+  5926	                                e.stopPropagation();
+  5927	                                setVideoMode(s.mode);
+  5928	                                setVideoPrompt(s.prompt);
+  5929	                                setVideoResultSrc(s.src || null);
+  5930	                                setVideoResultFrames(s.frames || null);
+  5931	                                setCurrentView("video");
+  5932	                                triggerToast("Loaded video prompt to Studio!");
+  5933	                              }}
+  5934	                              className="text-zinc-500 hover:text-lime-400 p-1 hover:bg-zinc-850 rounded transition-all"
+  5935	                              title="Edit Prompt"
+  5936	                            >
+  5937	                              <History size={10} />
+  5938	                            </button>
+  5939	                            <button
+  5940	                              onClick={(e) => {
+  5941	                                e.stopPropagation();
+  5942	                                navigator.clipboard.writeText(s.prompt);
+  5943	                                triggerToast("Copied video prompt");
+  5944	                              }}
+  5945	                              className="text-zinc-500 hover:text-indigo-400 p-1 hover:bg-zinc-850 rounded transition-all"
+  5946	                              title="Copy Prompt"
+  5947	                            >
+  5948	                              <Copy size={10} />
+  5949	                            </button>
+  5950	                            <button
+  5951	                              onClick={(e) => deleteVideoSess(e, s.id)}
+  5952	                              className="text-zinc-500 hover:text-red-400 p-1 hover:bg-zinc-850 rounded transition-all"
+  5953	                              title="Delete Studio Record"
+  5954	                            >
+  5955	                              <X size={10} />
+  5956	                            </button>
+  5957	                          </div>
+  5958	                        </div>
+  5959	                      ))
+  5960	                    )}
+  5961	                  </div>
+  5962	                </div>
+  5963	              )}
+  5964	
+  5965	              {/* BUILDER ENGINE SIDEBAR */}
+  5966	              {currentView === "builder" && (
+  5967	                <div className="flex-grow flex flex-col overflow-y-auto">
+  5968	                  <div className="p-3 border-b border-zinc-900 bg-[#0c0d12]">
+  5969	                    <p className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 mb-2 font-bold">Workspace Engine</p>
+  5970	                    <div className="flex bg-black border border-zinc-800 rounded-lg overflow-hidden shrink-0">

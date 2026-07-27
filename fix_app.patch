@@ -1,0 +1,29 @@
+--- src/App.tsx
++++ src/App.tsx
+@@ -8665,2 +8665,20 @@
+         </div>
+       )}
++
++      {/* COOKIE & DATA CONSENT BANNER (BIG & CLEAR) - FLOATING SMALL TOAST FOR BACKUP/GUEST VIEWPORTS */}
++      {showCookieConsent && (user || guestMode) && (
++        <div className="fixed bottom-4 left-4 max-w-sm z-[10000] bg-[#0c0e14]/95 border border-indigo-500/30 p-4 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.8)] flex flex-col gap-3 animate-fade-in">
++          <div className="space-y-1 text-left">
++            <h3 className="text-xs font-extrabold text-indigo-400 tracking-wider uppercase">Data Gathering and Cookies</h3>
++            <p className="text-[10px] text-zinc-400 font-medium leading-relaxed">
++              We use necessary cookies for session persistence. No tracking or advertising. By continuing, you agree.
++            </p>
++          </div>
++          <button 
++            type="button" 
++            onClick={() => setShowCookieConsent(false)}
++            className="w-full py-2 bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-colors"
++          >
++            I Understand & Agree
++          </button>
++        </div>
++      )}
++    </div>
++  );
++}
++
++export default App;

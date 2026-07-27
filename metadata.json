@@ -1,0 +1,6 @@
+{
+  "name": "OMNISCI",
+  "description": "OMNISCI — Universal Intelligence. A full-featured AI platform for the professional workforce.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

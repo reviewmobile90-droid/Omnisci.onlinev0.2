@@ -1,0 +1,138 @@
+      {showUpgradeModal && (
+        <div className="fixed inset-0 z-[8000] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
+          <div className="w-full max-w-[1100px] bg-[#0c0d15] border border-zinc-800/80 rounded-[32px] p-6 sm:p-10 text-left relative overflow-y-auto max-h-[95vh] shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+            {/* Close */}
+            <button
+              onClick={() => setShowUpgradeModal(false)}
+              className="absolute top-6 right-6 p-2 border border-zinc-800 hover:border-red-900 hover:text-red-400 rounded-xl transition-all hover:bg-red-500/10 cursor-pointer"
+            >
+              <X size={16} />
+            </button>
+
+            <h2 className="text-display text-3xl font-extrabold tracking-tight mb-1 text-white">Upgrade OMNISCI Packages</h2>
+            <p className="text-zinc-400 text-sm mb-6">
+              Empower your workflows with localized premium token allocations, high-fidelity modeling, and bulletproof session capabilities.
+            </p>
+
+            {/* Toggle Billing period Tab Headers */}
+            <div className="flex bg-[#07080d] border border-zinc-900 p-1.5 rounded-l2xl gap-1 mb-8 max-w-fit rounded-2xl">
+              {[
+                { k: "s" as const, l: `🚗 ${t("sessionPlans")}` },
+                { k: "m" as const, l: `📅 ${t("monthlyPlans")}` },
+                { k: "a" as const, l: `⚡ ${t("annualPlans")}` },
+              ].map((item) => (
+                <button
+                  key={item.k}
+                  onClick={() => setBillMode(item.k)}
+                  className={`px-5 py-2.5 text-xs font-extrabold rounded-xl transition-all cursor-pointer ${
+                    billMode === item.k ? "bg-lime-400/15 text-lime-400 border border-lime-400/25" : "text-zinc-400 hover:text-white"
+                  }`}
+                >
+                  {item.l}
+                </button>
+              ))}
+            </div>
+
+            {/* Accept Cards/Cryptos info row */}
+            <div className="flex items-center gap-2 flex-wrap p-4 bg-zinc-950/40 border border-zinc-900 rounded-2xl mb-8">
+              <span className="font-mono text-xs uppercase text-zinc-500 tracking-wider mr-2">{t("gateway")}:</span>
+              <span className="px-2 py-0.5 bg-indigo-950/30 border border-indigo-900/30 text-indigo-400 text-xs font-bold rounded">VISA</span>
+              <span className="px-2 py-0.5 bg-rose-950/30 border border-rose-900/30 text-rose-400 text-xs font-bold rounded">MasterCard</span>
+              <span className="px-2 py-0.5 bg-blue-950/30 border border-blue-900/30 text-blue-400 text-xs font-bold rounded">PayPal</span>
+              <span className="px-2 py-0.5 bg-[#052d19] border border-emerald-900/30 text-emerald-400 text-xs font-bold rounded">UPI</span>
+              <span className="px-2 py-0.5 bg-purple-950/30 border border-purple-900/30 text-purple-400 text-xs font-bold rounded">Stripe</span>
+              <span className="text-zinc-500 font-mono text-xs ml-auto">{t("notice")}</span>
+            </div>
+
+            {/* TABULAR LAYOUT FOR SESSION PACKAGE SELECTOR */}
+            {billMode === "s" && (
+              <div className="overflow-x-auto border border-zinc-900 rounded-2xl bg-zinc-950/20">
+                <table className="w-full text-left border-collapse font-sans text-sm">
+                  <thead>
+                    <tr className="border-b border-zinc-900 bg-zinc-950/40 font-mono text-sm text-zinc-500 uppercase tracking-widest">
+                      <th className="p-4 pl-6">{t("planPackage")}</th>
+                      <th className="p-4">{t("price")}</th>
+                      <th className="p-4">{t("tokenAllocation")}</th>
+                      <th className="p-4 text-right pr-6">{t("engagementAction")}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-zinc-900/50">
+                    <tr className="hover:bg-zinc-900/10">
+                      <td className="p-4 pl-6 font-bold text-zinc-300">{t("freeTier")}</td>
+                      <td className="p-4 text-zinc-400 font-mono">{formatLocalizedPrice(0)}</td>
+                      <td className="p-4 text-zinc-550">10,000 {t("standardSystemTokens") || "standard system tokens"}</td>
+                      <td className="p-4 text-right pr-6">
+                        <span className="inline-block px-3 py-1 text-xs font-mono bg-zinc-900 text-zinc-500 rounded-lg">{t("active")}</span>
+                      </td>
+                    </tr>
+                    <tr className="hover:bg-zinc-900/20">
+                      <td className="p-4 pl-6 font-bold text-lime-400">{t("basicsSession") || "Basics Session"}</td>
+                      <td className="p-4 text-indigo-400 font-bold font-mono text-base">{formatLocalizedPrice(49)}</td>
+                      <td className="p-4 text-zinc-400">{Number(25000).toLocaleString()} {t("tokensAllocationText") || "tokens allocation"}</td>
+                      <td className="p-4 text-right pr-6">
+                        <button
+                          onClick={() => handleOpenPaymentCheckout("basics", t("basicsSession") || "Basics Session", 25000, formatLocalizedPrice(49))}
+                          className="px-4 py-2 text-xs font-bold bg-lime-400 text-black hover:bg-lime-300 transition-all rounded-lg shadow-sm"
+                        >
+                          {t("choose") || "Choose"}
+                        </button>
+                      </td>
+                    </tr>
+                    <tr className="hover:bg-zinc-900/20">
+                      <td className="p-4 pl-6 font-bold text-lime-400">{t("interSession") || "Intermediate Session"}</td>
+                      <td className="p-4 text-indigo-400 font-bold font-mono text-base">{formatLocalizedPrice(99)}</td>
+                      <td className="p-4 text-zinc-400">{Number(50000).toLocaleString()} {t("tokensAllocationText") || "tokens allocation"}</td>
+                      <td className="p-4 text-right pr-6">
+                        <button
+                          onClick={() => handleOpenPaymentCheckout("inter", t("interSession") || "Intermediate Session", 50000, formatLocalizedPrice(99))}
+                          className="px-4 py-2 text-xs font-bold bg-lime-400 text-black hover:bg-lime-300 transition-all rounded-lg shadow-sm"
+                        >
+                          {t("choose") || "Choose"}
+                        </button>
+                      </td>
+                    </tr>
+                    <tr className="hover:bg-zinc-900/20">
+                      <td className="p-4 pl-6 font-bold text-lime-400">{t("expertSession") || "Expert Session"}</td>
+                      <td className="p-4 text-indigo-400 font-bold font-mono text-base">{formatLocalizedPrice(149)}</td>
+                      <td className="p-4 text-zinc-400">{Number(100000).toLocaleString()} {t("tokensAllocationText") || "tokens allocation"}</td>
+                      <td className="p-4 text-right pr-6">
+                        <button
+                          onClick={() => handleOpenPaymentCheckout("expert", t("expertSession") || "Expert Session", 100000, formatLocalizedPrice(149))}
+                          className="px-4 py-2 text-xs font-bold bg-lime-400 text-black hover:bg-lime-300 transition-all rounded-lg shadow-sm"
+                        >
+                          {t("choose") || "Choose"}
+                        </button>
+                      </td>
+                    </tr>
+                    <tr className="bg-lime-400/5 hover:bg-lime-400/10">
+                      <td className="p-4 pl-6 font-bold text-lime-300 flex items-center gap-1.5">
+                        {t("groupSession") || "Group Session"} <span className="bg-lime-400/20 text-lime-400 text-[0.65rem] font-semibold px-2 py-0.5 rounded-full font-mono uppercase">{t("unmissable") || "Unmissable"}</span>
+                      </td>
+                      <td className="p-4 text-lime-400 font-bold font-mono text-base">{formatLocalizedPrice(299)}</td>
+                      <td className="p-4 text-zinc-400">{Number(250000).toLocaleString()} {t("tokensAllocationText") || "tokens allocation"}</td>
+                      <td className="p-4 text-right pr-6">
+                        <button
+                          onClick={() => handleOpenPaymentCheckout("group", t("groupSession") || "Group Session", 250000, formatLocalizedPrice(299))}
+                          className="px-4 py-2 text-xs font-bold bg-lime-400 text-black hover:bg-lime-300 transition-all rounded-lg shadow-sm"
+                        >
+                          {t("choose") || "Choose"}
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {/* TABULAR LAYOUT FOR MONTHLY PLANS */}
+            {billMode === "m" && (
+              <div className="overflow-x-auto border border-zinc-900 rounded-2xl bg-zinc-950/20 font-sans text-sm">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-zinc-900 bg-zinc-950/40 font-mono text-sm text-zinc-500 uppercase tracking-widest">
+                      <th className="p-4 pl-6">{t("monthlyPlan")}</th>
+                      <th className="p-4">{t("monthlyPrice")}</th>
+                      <th className="p-4">{t("inclusions")}</th>
+                      <th className="p-4 text-right pr-6">{t("engagementAction")}</th>
+                    </tr>
+                  </thead>

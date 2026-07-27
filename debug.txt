@@ -1,0 +1,81 @@
+            { label: t("days") || "Days", val: timeLeft.days, color: "text-purple-400", border: "border-purple-500/20" },
+            { label: t("hours") || "Hours", val: timeLeft.hours, color: "text-indigo-400", border: "border-indigo-500/20" },
+            { label: t("minutes") || "Minutes", val: timeLeft.minutes, color: "text-violet-400", border: "border-violet-500/20" },
+            { label: t("seconds") || "Seconds", val: timeLeft.seconds, color: "text-pink-400", border: "border-pink-500/20" }
+          ].map((item, i) => (
+            <div key={i} className={`bg-zinc-950/80 border ${item.border} rounded-2xl p-2.5 sm:p-3 text-center flex flex-col justify-center items-center shadow-lg hover:scale-[1.02] transition-all group`}>
+              <span 
+                key={item.val}
+                className={`text-xl sm:text-3xl font-black font-mono tracking-tight ${item.color} group-hover:scale-110 transition-all animate-flip-pulse`}
+              >
+                {String(item.val).padStart(2, '0')}
+              </span>
+              <span className="text-[8px] sm:text-[9px] font-bold text-zinc-500 uppercase tracking-widest mt-1">
+                {item.label}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* Horizontal Timeline Connector */}
+        <div className="relative pt-4 pb-2 z-10 select-none">
+          <div className="absolute top-[35px] left-6 right-6 h-0.5 bg-zinc-900" />
+          <div 
+            className="absolute top-[35px] left-6 h-0.5 bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-500" 
+            style={{ width: `${(activeRoadmapPhase / (phases.length - 1)) * 90 + 5}%` }}
+          />
+
+          <div className="flex justify-between relative">
+            {phases.map((phase) => {
+              const isSelected = phase.id === activeRoadmapPhase;
+              const isActive = phase.id <= activeRoadmapPhase;
+              return (
+                <button
+                  key={phase.id}
+                  type="button"
+                  onClick={() => setActiveRoadmapPhase(phase.id)}
+                  className="flex flex-col items-center group relative cursor-pointer outline-none focus:outline-none"
+                  style={{ width: '20%' }}
+                >
+                  {/* Outer circle dot */}
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-300 relative z-20 ${
+                    isSelected 
+                      ? 'bg-purple-950 border-purple-400 shadow-[0_0_15px_rgba(168,85,247,0.4)] scale-110' 
+                      : isActive 
+                        ? 'bg-indigo-950 border-indigo-500/60' 
+                        : 'bg-zinc-950 border-zinc-900 group-hover:border-zinc-700'
+                  }`}>
+                    <span className="text-xs">{phase.icon}</span>
+                  </div>
+
+                  {/* Date label */}
+                  <span className={`text-[8px] sm:text-[9px] font-mono font-bold tracking-tight mt-2 text-center transition-all ${
+                    isSelected ? 'text-purple-400 font-extrabold' : 'text-zinc-500 group-hover:text-zinc-300'
+                  }`}>
+                    {phase.date}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Phase Details Card */}
+        <div className="bg-[#0b0c13] border border-zinc-900 rounded-2xl p-4 relative overflow-hidden flex flex-col md:flex-row items-start md:items-center gap-4 shadow-inner z-10 animate-fade-in text-left">
+          <div className="p-3 bg-zinc-950/80 border border-zinc-850 rounded-xl text-2xl flex-shrink-0 self-start md:self-auto shadow-md">
+            {currentSelPhase.icon}
+          </div>
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[10px] font-mono font-black text-purple-400 uppercase tracking-widest bg-purple-400/10 px-2 py-0.5 rounded">
+                {currentSelPhase.date}
+              </span>
+              <span className="text-xs text-zinc-100 font-black tracking-tight">
+                {currentSelPhase.title}
+              </span>
+            </div>
+            <p className="text-zinc-400 text-xs leading-relaxed">
+              {currentSelPhase.desc}
+            </p>
+          </div>
+        </div>
